@@ -130,9 +130,10 @@
             width: 40vw;
             height: 40vw;
             background: radial-gradient(circle, rgba(255, 107, 107, 0.08) 0%, transparent 70%);
-            filter: blur(80px);
+            filter: blur(100px);
             z-index: -1;
             pointer-events: none;
+            opacity: 0.6;
         }
 
         .reveal-text {
@@ -147,46 +148,70 @@
         }
 
         .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1.2fr;
-            gap: 2rem;
-            margin-top: 2rem;
-            align-items: stretch;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4rem;
+            margin-top: 4rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
         }
 
-        .contact-card {
+        .contact-box {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-xl);
             padding: 3rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+            width: 100%;
+        }
+
+        /* FRAMER LAYOUT STYLES */
+        .contact-hero {
+            margin-bottom: 4rem;
             position: relative;
-            overflow: hidden;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+            
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(3.5rem, 9vw, 7.5rem);
+            line-height: 0.9;
+            color: var(--text-primary);
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: 0.06em;
+            font-weight: 400;
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
         }
 
         .card-label {
             font-size: 0.85rem;
             color: var(--text-secondary);
             letter-spacing: 0.15em;
-            margin-bottom: 1rem;
             text-transform: uppercase;
             font-weight: 600;
         }
 
-        .card-title {
-            font-family: var(--font-display);
-            font-size: clamp(4rem, 8vw, 7rem);
-            line-height: 0.9;
-            color: var(--text-primary);
+        .layout-col {
+            width: 100%;
         }
 
-        .card-desc {
-            font-size: 1.1rem;
-            color: var(--text-secondary);
-            line-height: 1.5;
-            margin-top: 1.5rem;
+        .info-col {
+            text-align: center;
+            width: 100%;
             max-width: 400px;
         }
 
@@ -196,7 +221,7 @@
             color: var(--text-primary);
             margin-bottom: 0.5rem;
             transition: color 0.3s;
-            font-weight: 400;
+            font-weight: 500;
         }
 
         .info-link:hover {
@@ -204,7 +229,7 @@
         }
 
         .info-address {
-            font-size: 1.1rem;
+            font-size: 1rem;
             color: var(--text-secondary);
             line-height: 1.6;
         }
@@ -212,7 +237,8 @@
         .social-links {
             display: flex;
             gap: 1rem;
-            margin-top: 2rem;
+            margin-top: 3rem;
+            justify-content: center;
         }
 
         .social-btn {
@@ -248,7 +274,7 @@
 
         .form-group {
             position: relative;
-            margin-bottom: 3rem;
+            margin-bottom: 1.5rem;
         }
 
         .form-input, .form-textarea {
@@ -256,7 +282,7 @@
             background: transparent;
             border: none;
             border-bottom: 1px solid var(--border-color);
-            padding: 1rem 0;
+            padding: 0.8rem 0;
             font-family: var(--font-body);
             font-size: 1.2rem;
             color: var(--text-primary);
@@ -265,7 +291,7 @@
         }
 
         .form-textarea {
-            min-height: 120px;
+            min-height: 160px;
             resize: vertical;
         }
 
@@ -319,6 +345,78 @@
             color: #000;
         }
 
+        .required-mark {
+            color: var(--accent-primary);
+            margin-left: 2px;
+        }
+
+        /* FAQ SECTION */
+        .faq-container {
+            width: 100%;
+            text-align: left;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .faq-question {
+            padding: 1.5rem 0;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            transition: color 0.3s;
+        }
+
+        .faq-question:hover {
+            color: var(--accent-primary);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s var(--ease-premium), opacity 0.5s var(--ease-premium);
+            opacity: 0;
+        }
+
+        .faq-item.active .faq-answer {
+            opacity: 1;
+            padding-bottom: 1.5rem;
+        }
+
+        .faq-text {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        .faq-toggle-icon {
+            transition: transform 0.4s var(--ease-premium);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .faq-item.active .faq-toggle-icon {
+            transform: rotate(180deg);
+            color: var(--accent-primary);
+        }
+
+        .faq-col {
+            border-top: 1px solid var(--border-color);
+            padding-top: 3rem;
+        }
+
+        .submit-btn i {
+            transition: transform 0.3s var(--ease-premium);
+        }
+        .submit-btn:hover i {
+            transform: translateX(4px);
+        }
+
         /* FOOTER */
         footer {
             padding: 3rem 2rem;
@@ -334,16 +432,16 @@
 
         @media (max-width: 900px) {
             .contact-grid {
-                grid-template-columns: 1fr;
-                gap: 2rem;
+                gap: 4rem;
+                margin-top: 0;
             }
             .form-row {
                 grid-template-columns: 1fr;
                 gap: 0;
             }
-            .contact-title {
+            .hero-title {
                 font-size: 3.5rem;
-                margin-bottom: 3rem;
+                margin-bottom: 2rem;
             }
             .contact-section {
                 padding-top: 140px;
@@ -379,59 +477,89 @@
         <div class="contact-bg-glow"></div>
         <div class="container">
             
-            <div class="contact-grid">
-                <!-- Left Box -->
-                <div class="contact-card info-card">
-                    <div>
-                        <div class="card-label">CONTACT</div>
-                        <h1 class="card-title">GET IN TOUCH<br>WITH US</h1>
-                        <p class="card-desc">Have a question about an order, a custom design, or just want to say hi? Drop us a message.</p>
-                    </div>
+            <!-- Hero Section -->
+            <div class="contact-hero">
+                <div class="card-label">CONTACT</div>
+                <h1 class="hero-title">LET'S<br><span class="gradient-text">CONNECT</span></h1>
+                <p class="hero-desc">Questions, custom requests, or just cars and anime - we’re here.</p>
+            </div>
 
-                    <div class="info-group">
-                        <a href="mailto:hello@draftt.shop" class="info-link">hello@draftt.shop</a>
-                        <a href="tel:+919876543210" class="info-link">+91 98765 43210</a>
-                        <div style="margin-top: 1.5rem;">
-                            <p class="info-address">123, Design Avenue, 4th Block</p>
-                            <p class="info-address">Koramangala, Bengaluru 560034</p>
-                        </div>
-                        
-                        <div class="social-links">
-                            <a href="#" class="social-btn"><i class="bi bi-instagram"></i></a>
-                            <a href="#" class="social-btn"><i class="bi bi-twitter-x"></i></a>
-                            <a href="#" class="social-btn"><i class="bi bi-linkedin"></i></a>
-                        </div>
+            <div class="contact-grid">
+                <!-- Form Section (Centered & First) -->
+                <div class="layout-col form-col">
+                    <div class="contact-box">
+                        <form class="contact-form">
+                            <div class="card-label" style="margin-bottom: 1.5rem;">SEND A MESSAGE</div>
+                            <div class="form-group">
+                                <input type="text" id="name" class="form-input" required placeholder=" ">
+                                <label for="name" class="form-label">Your Name <span class="required-mark">*</span></label>
+                            </div>
+                            
+                            <div class="form-group">
+                                <input type="email" id="email" class="form-input" required placeholder=" ">
+                                <label for="email" class="form-label">Email Address <span class="required-mark">*</span></label>
+                            </div>
+
+                            <div class="form-group">
+                                <input type="text" id="subject" class="form-input" required placeholder=" ">
+                                <label for="subject" class="form-label">Subject</label>
+                            </div>
+
+                            <div class="form-group">
+                                <textarea id="message" class="form-textarea" required placeholder=" "></textarea>
+                                <label for="message" class="form-label">Message <span class="required-mark">*</span></label>
+                            </div>
+
+                            <button type="submit" class="submit-btn">
+                                <span>Send Message</span>
+                                <i class="bi bi-arrow-right"></i>
+                            </button>
+                        </form>
                     </div>
                 </div>
 
-                <!-- Right Box -->
-                <div class="contact-card form-card">
-                    <form class="contact-form">
-                        <div class="form-group">
-                            <input type="text" id="name" class="form-input" required placeholder=" ">
-                            <label for="name" class="form-label">Your Name</label>
-                        </div>
-                        
-                        <div class="form-group">
-                            <input type="email" id="email" class="form-input" required placeholder=" ">
-                            <label for="email" class="form-label">Email Address</label>
-                        </div>
+                <!-- Reach Out Section (Below Form & Centered) -->
+                <div class="layout-col info-col">
+                    <div class="card-label reach-anim" style="margin-bottom: 1.5rem;">REACH OUT</div>
+                    <a href="mailto:hello@draftt.shop" class="info-link reach-anim">hello@draftt.shop</a>
+                    <a href="tel:+919876543210" class="info-link reach-anim">+91 98765 43210</a>
+                    <div style="margin-top: 1.5rem;" class="reach-anim">
+                        <p class="info-address">123, Design Avenue, 4th Block</p>
+                        <p class="info-address">Koramangala, Bengaluru 560034</p>
+                    </div>
+                    
+                    <div class="social-links reach-anim">
+                        <a href="#" class="social-btn"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-btn"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" class="social-btn"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
 
-                        <div class="form-group">
-                            <input type="text" id="subject" class="form-input" required placeholder=" ">
-                            <label for="subject" class="form-label">Subject</label>
+                <!-- FAQ Section -->
+                <div class="layout-col faq-col">
+                    <div class="card-label faq-anim" style="margin-bottom: 1.5rem; text-align: center;">FREQUENTLY ASKED</div>
+                    <div class="faq-container">
+                        <div class="faq-item faq-anim">
+                            <div class="faq-question"><span>How long does delivery usually take?</span><i class="bi bi-chevron-down faq-toggle-icon"></i></div>
+                            <div class="faq-answer"><p class="faq-text">Orders are typically delivered within 2–5 business days, depending on your location.</p></div>
                         </div>
-
-                        <div class="form-group">
-                            <textarea id="message" class="form-textarea" required placeholder=" "></textarea>
-                            <label for="message" class="form-label">Message</label>
+                        <div class="faq-item faq-anim">
+                            <div class="faq-question"><span>Do you offer custom poster designs?</span><i class="bi bi-chevron-down faq-toggle-icon"></i></div>
+                            <div class="faq-answer"><p class="faq-text">Yes. You can request custom designs based on your ideas, themes, or references.</p></div>
                         </div>
-
-                        <button type="submit" class="submit-btn">
-                            <span>Send Message</span>
-                            <i class="bi bi-arrow-right"></i>
-                        </button>
-                    </form>
+                        <div class="faq-item faq-anim">
+                            <div class="faq-question"><span>What materials are used for the prints?</span><i class="bi bi-chevron-down faq-toggle-icon"></i></div>
+                            <div class="faq-answer"><p class="faq-text">We use premium-quality paper and archival inks for long-lasting, vibrant prints.</p></div>
+                        </div>
+                        <div class="faq-item faq-anim">
+                            <div class="faq-question"><span>Can I track my order?</span><i class="bi bi-chevron-down faq-toggle-icon"></i></div>
+                            <div class="faq-answer"><p class="faq-text">Yes. Once your order is shipped, tracking details will be shared via email.</p></div>
+                        </div>
+                        <div class="faq-item faq-anim">
+                            <div class="faq-question"><span>Do you ship across India?</span><i class="bi bi-chevron-down faq-toggle-icon"></i></div>
+                            <div class="faq-answer"><p class="faq-text">Yes. We currently deliver to most cities and towns across India.</p></div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -449,6 +577,7 @@
     </footer>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
 
     <script>
@@ -467,15 +596,72 @@
         requestAnimationFrame(raf);
 
         // Animations
+        gsap.registerPlugin(ScrollTrigger);
         const tl = gsap.timeline();
 
-        tl.from('.contact-card', {
-            y: 100,
+        // Hero & Form Entrance
+        tl.from('.contact-hero > *', {
+            y: 30,
             opacity: 0,
-            duration: 1,
-            stagger: 0.15,
-            ease: "power4.out",
+            duration: 1.2,
+            stagger: 0.1,
+            ease: "power3.out",
             delay: 0.2
+        })
+        .from('.contact-box', {
+            y: 40,
+            opacity: 0,
+            duration: 1.2,
+            ease: "power3.out"
+        }, "-=0.8");
+
+        // Reach Out Section Scroll Reveal
+        gsap.from('.reach-anim', {
+            scrollTrigger: {
+                trigger: '.info-col',
+                start: 'top 85%',
+                toggleActions: 'play none none reverse'
+            },
+            y: 20,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.1,
+            ease: "power2.out"
+        });
+
+        // FAQ Scroll Reveal
+        gsap.from('.faq-anim', {
+            scrollTrigger: {
+                trigger: '.faq-col',
+                start: 'top 85%',
+                toggleActions: 'play none none reverse'
+            },
+            y: 20,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.1,
+            ease: "power2.out"
+        });
+
+        // FAQ Accordion Logic
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                const isActive = item.classList.contains('active');
+                
+                // Close all others
+                document.querySelectorAll('.faq-item').forEach(other => {
+                    other.classList.remove('active');
+                    other.querySelector('.faq-answer').style.maxHeight = null;
+                });
+
+                // Toggle current
+                if (!isActive) {
+                    item.classList.add('active');
+                    const answer = item.querySelector('.faq-answer');
+                    answer.style.maxHeight = answer.scrollHeight + "px";
+                }
+            });
         });
 
         // Theme Toggle
